@@ -1,0 +1,129 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+title Smart Parking Management System - UML Class Diagram
+
+class Vehicle {
+  # no : string
+  # tp : string
+  # own : string
+  + Vehicle()
+  + Vehicle(n:string, t:string, o:string)
+  + getNo() : string
+  + getTp() : string
+  + getOwn() : string
+  + show() : void
+}
+
+class Bike {
+  + Bike(n:string, o:string)
+}
+
+class Car {
+  + Car(n:string, o:string)
+}
+
+class Bus {
+  + Bus(n:string, o:string)
+}
+
+class ParkingSlot {
+  - id : int
+  - sz : string
+  - free : bool
+  + ParkingSlot()
+  + ParkingSlot(i:int, s:string)
+  + getId() : int
+  + getSz() : string
+  + isFree() : bool
+  + book() : void
+  + leave() : void
+  + show() : void
+}
+
+class Ticket {
+  - tid : int
+  - vno : string
+  - sid : int
+  - st : time_t
+  - act : bool
+  + Ticket()
+  + Ticket(t:int, v:string, s:int)
+  + getTid() : int
+  + getVno() : string
+  + getSid() : int
+  + isAct() : bool
+  + close() : void
+  + hrs() : int
+  + show() : void
+}
+
+class Node {
+  + v : Vehicle
+  + next : Node*
+  + Node(x:Vehicle)
+}
+
+class VList {
+  - head : Node*
+  + add(v:Vehicle) : void
+  + del(no:string) : bool
+  + show() : void
+  + nums() : vector<string>
+}
+
+class ParkingSystem {
+  - sl : vector<ParkingSlot>
+  - tk : vector<Ticket>
+  - vl : VList
+  - waitq : queue<Vehicle>
+  - exits : stack<string>
+  - nt : int
+  - findSlot(tp:string) : int
+  - findTicket(id:int) : int
+  + enter(v:Vehicle) : void
+  + exitV(id:int) : void
+  + showSlots() : void
+  + showVeh() : void
+  + showWait() : void
+  + showExit() : void
+  + sortNums() : void
+  + searchNum(x:string) : void
+}
+
+class Admin {
+  - nm : string
+  + Admin(n:string)
+  + menu(ps:ParkingSystem&) : void
+}
+
+class ParkEx {
+  # msg : string
+  + ParkEx(m:string)
+  + what() : string
+}
+
+class NoSlotEx
+class BadTicketEx
+class FineEx {
+  - fine : int
+  + getFine() : int
+}
+
+Vehicle <|-- Bike
+Vehicle <|-- Car
+Vehicle <|-- Bus
+ParkEx <|-- NoSlotEx
+ParkEx <|-- BadTicketEx
+ParkEx <|-- FineEx
+
+VList *-- Node : composition
+Node --> Vehicle : association
+ParkingSystem *-- ParkingSlot : composition
+ParkingSystem o-- Ticket : aggregation
+ParkingSystem *-- VList : composition
+ParkingSystem --> Vehicle : association
+Admin o-- ParkingSystem : aggregation
+
+@enduml

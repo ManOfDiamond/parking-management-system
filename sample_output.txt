@@ -1,0 +1,65 @@
+Sample Execution
+================
+
+===== Smart Parking Management System =====
+1. Vehicle Entry
+2. Vehicle Exit
+3. Show Slots
+4. Show Parked Vehicles
+5. Show Waiting Queue
+6. Show Recent Exits
+7. Sort Vehicle Numbers
+8. Search Vehicle Number
+9. Exit Program
+Enter choice: 1
+Enter vehicle number: UP16AB1234
+Enter owner name: Ram
+1. Bike(small)  2. Car(medium)  3. Bus(large): 2
+Vehicle parked successfully. Ticket id: 101
+
+Enter choice: 1
+Enter vehicle number: DL8CAF1111
+Enter owner name: Aman
+1. Bike(small)  2. Car(medium)  3. Bus(large): 1
+Vehicle parked successfully. Ticket id: 102
+
+Enter choice: 3
+
+Slot Availability:
+Slot 1 [small] : Occupied
+Slot 2 [small] : Free
+Slot 3 [medium] : Occupied
+Slot 4 [medium] : Free
+Slot 5 [large] : Free
+
+Enter choice: 4
+
+Parked Vehicles:
+Vehicle No: UP16AB1234, Type: medium, Owner: Ram
+Vehicle No: DL8CAF1111, Type: small, Owner: Aman
+
+Enter choice: 7
+
+Sorted Vehicle Numbers:
+DL8CAF1111
+UP16AB1234
+
+Enter choice: 8
+Enter vehicle number to search: UP16AB1234
+UP16AB1234 found at sorted position 2.
+
+Enter choice: 2
+Enter ticket id: 101
+Exit done. Hours: 1, Bill: Rs. 20
+
+Enter choice: 6
+
+Recent Exits Stack:
+UP16AB1234
+
+Enter choice: 2
+Enter ticket id: 999
+Handled in Admin: Invalid ticket or ticket already closed.
+
+Enter choice: 9
+Program closed by admin TA.

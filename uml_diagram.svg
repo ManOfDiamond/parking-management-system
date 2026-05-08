@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1100" viewBox="0 0 1400 1100">
+  <style>
+    .box { fill:#ffffff; stroke:#222; stroke-width:2; }
+    .head { fill:#e8f1ff; stroke:#222; stroke-width:2; }
+    .txt { font-family: Arial, sans-serif; font-size:16px; fill:#111; }
+    .title { font-family: Arial, sans-serif; font-size:28px; font-weight:bold; fill:#111; }
+    .cls { font-family: Arial, sans-serif; font-size:18px; font-weight:bold; fill:#111; }
+    .rel { stroke:#222; stroke-width:2; fill:none; marker-end:url(#arr); }
+    .inh { stroke:#222; stroke-width:2; fill:none; marker-end:url(#tri); }
+    .lab { font-family: Arial, sans-serif; font-size:14px; fill:#333; }
+  </style>
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L8,3 z" fill="#222" />
+    </marker>
+    <marker id="tri" markerWidth="14" markerHeight="14" refX="12" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L12,6 L0,12 z" fill="#fff" stroke="#222" />
+    </marker>
+  </defs>
+
+  <text x="360" y="40" class="title">Smart Parking Management System - UML Class Diagram</text>
+
+  <rect x="50" y="80" width="300" height="210" class="box"/>
+  <rect x="50" y="80" width="300" height="38" class="head"/>
+  <text x="165" y="105" class="cls">Vehicle</text>
+  <text x="65" y="145" class="txt"># no : string</text>
+  <text x="65" y="170" class="txt"># tp : string</text>
+  <text x="65" y="195" class="txt"># own : string</text>
+  <text x="65" y="225" class="txt">+ getNo() : string</text>
+  <text x="65" y="250" class="txt">+ getTp() : string</text>
+  <text x="65" y="275" class="txt">+ show() : void</text>
+
+  <rect x="50" y="360" width="150" height="80" class="box"/>
+  <rect x="50" y="360" width="150" height="35" class="head"/>
+  <text x="105" y="383" class="cls">Bike</text>
+  <text x="60" y="420" class="txt">+ Bike()</text>
+
+  <rect x="225" y="360" width="150" height="80" class="box"/>
+  <rect x="225" y="360" width="150" height="35" class="head"/>
+  <text x="280" y="383" class="cls">Car</text>
+  <text x="235" y="420" class="txt">+ Car()</text>
+
+  <rect x="400" y="360" width="150" height="80" class="box"/>
+  <rect x="400" y="360" width="150" height="35" class="head"/>
+  <text x="455" y="383" class="cls">Bus</text>
+  <text x="410" y="420" class="txt">+ Bus()</text>
+
+  <path d="M125 360 L170 290" class="inh"/>
+  <path d="M300 360 L230 290" class="inh"/>
+  <path d="M475 360 L290 290" class="inh"/>
+
+  <rect x="430" y="80" width="300" height="225" class="box"/>
+  <rect x="430" y="80" width="300" height="38" class="head"/>
+  <text x="535" y="105" class="cls">ParkingSlot</text>
+  <text x="445" y="145" class="txt">- id : int</text>
+  <text x="445" y="170" class="txt">- sz : string</text>
+  <text x="445" y="195" class="txt">- free : bool</text>
+  <text x="445" y="225" class="txt">+ isFree() : bool</text>
+  <text x="445" y="250" class="txt">+ book() : void</text>
+  <text x="445" y="275" class="txt">+ leave() : void</text>
+
+  <rect x="800" y="80" width="300" height="240" class="box"/>
+  <rect x="800" y="80" width="300" height="38" class="head"/>
+  <text x="920" y="105" class="cls">Ticket</text>
+  <text x="815" y="145" class="txt">- tid : int</text>
+  <text x="815" y="170" class="txt">- vno : string</text>
+  <text x="815" y="195" class="txt">- sid : int</text>
+  <text x="815" y="220" class="txt">- st : time_t</text>
+  <text x="815" y="245" class="txt">- act : bool</text>
+  <text x="815" y="275" class="txt">+ hrs() : int</text>
+  <text x="815" y="300" class="txt">+ close() : void</text>
+
+  <rect x="430" y="520" width="330" height="330" class="box"/>
+  <rect x="430" y="520" width="330" height="38" class="head"/>
+  <text x="530" y="545" class="cls">ParkingSystem</text>
+  <text x="445" y="585" class="txt">- sl : vector&lt;ParkingSlot&gt;</text>
+  <text x="445" y="610" class="txt">- tk : vector&lt;Ticket&gt;</text>
+  <text x="445" y="635" class="txt">- vl : VList</text>
+  <text x="445" y="660" class="txt">- waitq : queue&lt;Vehicle&gt;</text>
+  <text x="445" y="685" class="txt">- exits : stack&lt;string&gt;</text>
+  <text x="445" y="720" class="txt">+ enter(v) : void</text>
+  <text x="445" y="745" class="txt">+ exitV(id) : void</text>
+  <text x="445" y="770" class="txt">+ showSlots() : void</text>
+  <text x="445" y="795" class="txt">+ sortNums() : void</text>
+  <text x="445" y="820" class="txt">+ searchNum(x) : void</text>
+
+  <rect x="50" y="560" width="280" height="190" class="box"/>
+  <rect x="50" y="560" width="280" height="38" class="head"/>
+  <text x="165" y="585" class="cls">VList</text>
+  <text x="65" y="625" class="txt">- head : Node*</text>
+  <text x="65" y="655" class="txt">+ add(v) : void</text>
+  <text x="65" y="680" class="txt">+ del(no) : bool</text>
+  <text x="65" y="705" class="txt">+ show() : void</text>
+  <text x="65" y="730" class="txt">+ nums() : vector&lt;string&gt;</text>
+
+  <rect x="50" y="820" width="280" height="130" class="box"/>
+  <rect x="50" y="820" width="280" height="38" class="head"/>
+  <text x="170" y="845" class="cls">Node</text>
+  <text x="65" y="885" class="txt">+ v : Vehicle</text>
+  <text x="65" y="910" class="txt">+ next : Node*</text>
+  <text x="65" y="935" class="txt">+ Node(x)</text>
+
+  <rect x="850" y="540" width="260" height="120" class="box"/>
+  <rect x="850" y="540" width="260" height="38" class="head"/>
+  <text x="955" y="565" class="cls">Admin</text>
+  <text x="865" y="605" class="txt">- nm : string</text>
+  <text x="865" y="635" class="txt">+ menu(ps) : void</text>
+
+  <rect x="850" y="760" width="260" height="135" class="box"/>
+  <rect x="850" y="760" width="260" height="38" class="head"/>
+  <text x="950" y="785" class="cls">ParkEx</text>
+  <text x="865" y="825" class="txt"># msg : string</text>
+  <text x="865" y="855" class="txt">+ what() : string</text>
+
+  <rect x="720" y="970" width="145" height="55" class="box"/>
+  <text x="755" y="1005" class="cls">NoSlotEx</text>
+  <rect x="900" y="970" width="165" height="55" class="box"/>
+  <text x="925" y="1005" class="cls">BadTicketEx</text>
+  <rect x="1100" y="950" width="190" height="95" class="box"/>
+  <text x="1160" y="985" class="cls">FineEx</text>
+  <text x="1115" y="1015" class="txt">- fine : int</text>
+
+  <path d="M430 685 L330 655" class="rel"/>
+  <text x="345" y="635" class="lab">composition</text>
+  <path d="M190 750 L190 820" class="rel"/>
+  <text x="205" y="790" class="lab">composition</text>
+  <path d="M330 885 L430 745" class="rel"/>
+  <text x="330" y="850" class="lab">association</text>
+  <path d="M580 520 L580 305" class="rel"/>
+  <text x="590" y="425" class="lab">composition</text>
+  <path d="M760 610 L850 600" class="rel"/>
+  <text x="770" y="590" class="lab">aggregation</text>
+  <path d="M720 520 L900 320" class="rel"/>
+  <text x="760" y="430" class="lab">aggregation</text>
+  <path d="M430 720 L350 220" class="rel"/>
+  <text x="365" y="505" class="lab">association</text>
+
+  <path d="M792 970 L920 895" class="inh"/>
+  <path d="M982 970 L980 895" class="inh"/>
+  <path d="M1195 950 L1040 895" class="inh"/>
+</svg>
